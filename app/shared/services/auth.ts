@@ -1,4 +1,4 @@
-import { sql, tx, session, AuthError, ValidationError } from "@elements/app";
+import { session, AuthError, ValidationError, db } from "@elements/app";
 import { nextColor } from "#app/shared/services/household";
 
 export const MIN_PASSWORD = 8;
@@ -43,12 +43,10 @@ export function findInvite(token: string): InviteInfo | undefined {
     return;
   }
 
-  return sql<InviteInfo>(
-    `select i.token, i.email, h.name as householdName, i.invitedBy
+  return db.query<InviteInfo>`select i.token, i.email, h.name as householdName, i.invitedBy
      from invites i
      join households h on h.id = i.householdId
-     where i.token = ${token} and i.acceptedAt is null`,
-  ).first();
+     where i.token = ${token} and i.acceptedAt is null`.first();
 }
 
 /** @rpc */
@@ -59,11 +57,9 @@ export function signin(email: string, password: string) {
     throw new AuthError("enter your email and password");
   }
 
-  let account = sql<Account>(
-    `select id, name, householdId from users
+  let account = db.query<Account>`select id, name, householdId from users
      where email = ${address}
-       and passwordHash = crypt(${password}, passwordHash)`,
-  ).first();
+       and passwordHash = crypt(${password}, passwordHash)`.first();
 
   if (!account) {
     throw new AuthError("invalid email or password");
@@ -93,19 +89,17 @@ export function signup(form: SignupForm) {
     throw new ValidationError(`password must be at least ${MIN_PASSWORD} characters`);
   }
 
-  if (!sql(`select 1 from users where email = ${address}`).empty()) {
+  if (!db.query`select 1 from users where email = ${address}`.empty()) {
     throw new ValidationError("that email is already registered");
   }
 
-  let account = tx(() => {
+  let account = db.tx(() => {
     let householdId = "";
 
     if (form.invite) {
-      let invite = sql<{ id: string; householdId: string }>(
-        `update invites set acceptedAt = now()
+      let invite = db.query<{ id: string; householdId: string }>`update invites set acceptedAt = now()
          where token = ${form.invite} and acceptedAt is null
-         returning id, householdId`,
-      ).first();
+         returning id, householdId`.first();
 
       if (!invite) {
         throw new ValidationError("that invitation has already been used");
@@ -119,18 +113,14 @@ export function signup(form: SignupForm) {
         throw new ValidationError("name your household");
       }
 
-      householdId = sql<{ id: string }>(
-        `insert into households (name) values (${householdName}) returning id`,
-      ).firstOrThrow("household insert returned no row").id;
+      householdId = db.query<{ id: string }>`insert into households (name) values (${householdName}) returning id`.firstOrThrow("household insert returned no row").id;
 
-      sql(`insert into groceryLists (householdId, name) values (${householdId}, 'Weekly shop')`);
+      db.query`insert into groceryLists (householdId, name) values (${householdId}, 'Weekly shop')`;
     }
 
-    return sql<Account>(
-      `insert into users (householdId, email, name, color, passwordHash)
+    return db.query<Account>`insert into users (householdId, email, name, color, passwordHash)
        values (${householdId}, ${address}, ${name}, ${nextColor(householdId)}, crypt(${form.password}, genSalt('bf', 12)))
-       returning id, name, householdId`,
-    ).firstOrThrow("user insert returned no row");
+       returning id, name, householdId`.firstOrThrow("user insert returned no row");
   });
 
   login(account);

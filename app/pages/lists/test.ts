@@ -1,4 +1,4 @@
-import { test, equal, assert, session, sql } from "@elements/app";
+import { test, equal, assert, session, db } from "@elements/app";
 import { groceryItems, groceryLists } from "#app/shared/services/groceries";
 import { family } from "#app/shared/services/testing";
 
@@ -9,7 +9,7 @@ test("grocery lists", () => {
 
     items.insert({ name: "Oat milk", quantity: "2", aisle: "dairy", done: false });
 
-    let row = sql<{ name: string; addedBy: string; aisle: string }>(`select name, addedBy, aisle from groceryItems where listId = ${f.listId}`).firstOrThrow();
+    let row = db.query<{ name: string; addedBy: string; aisle: string }>`select name, addedBy, aisle from groceryItems where listId = ${f.listId}`.firstOrThrow();
     equal(row, { name: "Oat milk", addedBy: "Pat Tester", aisle: "dairy" });
   });
 
@@ -19,7 +19,7 @@ test("grocery lists", () => {
     let item = items.insert({ name: "Eggs", quantity: "", aisle: "dairy", done: false });
 
     items.update({ ...item, done: true });
-    equal(sql<{ done: boolean }>(`select done from groceryItems where id = ${item.id}`).firstOrThrow().done, true);
+    equal(db.query<{ done: boolean }>`select done from groceryItems where id = ${item.id}`.firstOrThrow().done, true);
   });
 
   test("another household cannot open or write a list", () => {
@@ -42,6 +42,6 @@ test("grocery lists", () => {
     let f = family();
 
     groceryLists.view({ householdId: f.householdId }).insert({ name: "Party" });
-    equal(sql(`select 1 from groceryLists where householdId = ${f.householdId}`).all().length, 2);
+    equal(db.query`select 1 from groceryLists where householdId = ${f.householdId}`.all().length, 2);
   });
 });

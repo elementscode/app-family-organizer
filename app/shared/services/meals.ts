@@ -1,4 +1,4 @@
-import { LiveTable, sql, session, ForbiddenError, ValidationError } from "@elements/app";
+import { LiveTable, session, ForbiddenError, ValidationError, db } from "@elements/app";
 import { householdOrThrow } from "#app/shared/services/household";
 import { groceryItems, listOrThrow } from "#app/shared/services/groceries";
 import { guessAisle, ingredientLines, parseIngredient } from "#app/shared/lib/aisles";
@@ -25,7 +25,7 @@ function validMeal(item: Partial<Meal>) {
     throw new ValidationError("a meal needs a day");
   }
 
-  if (item.cookId && sql(`select 1 from users where id = ${item.cookId} and householdId = ${item.householdId!}`).empty()) {
+  if (item.cookId && db.query`select 1 from users where id = ${item.cookId} and householdId = ${item.householdId!}`.empty()) {
     throw new ForbiddenError("that cook is not in this household");
   }
 }
@@ -67,14 +67,14 @@ export function addMealToList(mealId: string, listId: string): AddResult {
 
   let householdId = session.getOrThrow("householdId");
   let list = listOrThrow(listId);
-  let meal = sql<Meal>(`select * from meals where id = ${mealId} and householdId = ${householdId}`).first();
+  let meal = db.query<Meal>`select * from meals where id = ${mealId} and householdId = ${householdId}`.first();
 
   if (!meal) {
     throw new ForbiddenError("that meal belongs to another household");
   }
 
   let onList = new Set(
-    sql<{ name: string }>(`select name from groceryItems where listId = ${list.id} and not done`)
+    db.query<{ name: string }>`select name from groceryItems where listId = ${list.id} and not done`
       .all()
       .map((i) => i.name.toLowerCase()),
   );

@@ -1,4 +1,4 @@
-import { LiveTable, sql, session, ForbiddenError } from "@elements/app";
+import { LiveTable, session, ForbiddenError, db } from "@elements/app";
 import { householdOrThrow } from "#app/shared/services/household";
 
 export interface GroceryList {
@@ -23,9 +23,7 @@ export interface GroceryItem {
 export function listOrThrow(listId: string | undefined): GroceryList {
   session.isLoggedInOrThrow();
 
-  let list = sql<GroceryList>(
-    `select id, createdAt, householdId, name from groceryLists where id = ${listId ?? null}`,
-  ).first();
+  let list = db.query<GroceryList>`select id, createdAt, householdId, name from groceryLists where id = ${listId ?? null}`.first();
 
   if (!list || list.householdId !== session.getOrThrow("householdId")) {
     throw new ForbiddenError("that list belongs to another household");
@@ -70,7 +68,5 @@ export let groceryItems: LiveTable<GroceryItem> = new LiveTable<GroceryItem>({
 });
 
 export function firstListId(householdId: string): string | undefined {
-  return sql<{ id: string }>(
-    `select id from groceryLists where householdId = ${householdId} order by createdAt limit 1`,
-  ).first()?.id;
+  return db.query<{ id: string }>`select id from groceryLists where householdId = ${householdId} order by createdAt limit 1`.first()?.id;
 }

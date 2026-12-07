@@ -1,4 +1,4 @@
-import { Request, Response, sql } from "@elements/app";
+import { Request, Response, db } from "@elements/app";
 import { currentMember, pageContext } from "#app/shared/services/household";
 import { meals } from "#app/shared/services/meals";
 import { GroceryList } from "#app/shared/services/groceries";
@@ -12,11 +12,9 @@ export default function route(req: Request, res: Response) {
     return;
   }
 
-  let lists = sql<GroceryList>(
-    `select id, createdAt, householdId, name from groceryLists
+  let lists = db.query<GroceryList>`select id, createdAt, householdId, name from groceryLists
      where householdId = ${me.householdId}
-     order by createdAt`,
-  ).all();
+     order by createdAt`.all();
 
   return new html({
     ...pageContext(me),

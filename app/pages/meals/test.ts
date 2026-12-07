@@ -1,4 +1,4 @@
-import { test, equal, assert, sql } from "@elements/app";
+import { test, equal, assert, db } from "@elements/app";
 import { meals, addMealToList } from "#app/shared/services/meals";
 import { groceryItems } from "#app/shared/services/groceries";
 import { family } from "#app/shared/services/testing";
@@ -17,14 +17,14 @@ test("meal plan", () => {
     let result = addMealToList(meal.id, f.listId);
     equal(result.added, 3);
 
-    let rows = sql<{ name: string; quantity: string; aisle: string }>(`select name, quantity, aisle from groceryItems where listId = ${f.listId} order by name`).all();
+    let rows = db.query<{ name: string; quantity: string; aisle: string }>`select name, quantity, aisle from groceryItems where listId = ${f.listId} order by name`.all();
     equal(rows, [
       { name: "ground beef", quantity: "1 lb", aisle: "meat" },
       { name: "limes", quantity: "2", aisle: "produce" },
       { name: "taco shells", quantity: "1 box", aisle: "pantry" },
     ]);
 
-    assert(sql<{ addedToListAt: Date | null }>(`select addedToListAt from meals where id = ${meal.id}`).firstOrThrow().addedToListAt !== null);
+    assert(db.query<{ addedToListAt: Date | null }>`select addedToListAt from meals where id = ${meal.id}`.firstOrThrow().addedToListAt !== null);
   });
 
   test("tapping twice does not double the shop", () => {
@@ -35,6 +35,6 @@ test("meal plan", () => {
 
     equal(addMealToList(meal.id, f.listId).added, 1);
     equal(addMealToList(meal.id, f.listId).added, 0);
-    equal(sql(`select 1 from groceryItems where listId = ${f.listId}`).all().length, 2);
+    equal(db.query`select 1 from groceryItems where listId = ${f.listId}`.all().length, 2);
   });
 });

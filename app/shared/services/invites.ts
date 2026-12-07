@@ -1,4 +1,4 @@
-import { LiveTable, sql, session, email, getAppUrl, ValidationError } from "@elements/app";
+import { LiveTable, session, email, getAppUrl, ValidationError, db } from "@elements/app";
 import { householdOrThrow, household } from "#app/shared/services/household";
 import InviteEmail from "#app/emails/invite";
 
@@ -30,20 +30,18 @@ export let invites: LiveTable<Invite> = new LiveTable<Invite>({
       throw new ValidationError("enter a valid email address");
     }
 
-    if (!sql(`select 1 from users where email = ${address}`).empty()) {
+    if (!db.query`select 1 from users where email = ${address}`.empty()) {
       throw new ValidationError("that person already has a kinroster account");
     }
 
-    if (!sql(`select 1 from invites where householdId = ${item.householdId!} and email = ${address} and acceptedAt is null`).empty()) {
+    if (!db.query`select 1 from invites where householdId = ${item.householdId!} and email = ${address} and acceptedAt is null`.empty()) {
       throw new ValidationError("already invited");
     }
 
     let invitedBy = session.getOrThrow("userName");
-    let row = sql<Invite>(
-      `insert into invites (id, householdId, email, invitedBy)
+    let row = db.query<Invite>`insert into invites (id, householdId, email, invitedBy)
        values (${item.id!}, ${item.householdId!}, ${address}, ${invitedBy})
-       returning *`,
-    ).firstOrThrow("invite insert returned no row");
+       returning *`.firstOrThrow("invite insert returned no row");
 
     email({
       to: address,

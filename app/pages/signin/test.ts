@@ -1,4 +1,4 @@
-import { test, equal, assert, session, sql } from "@elements/app";
+import { test, equal, assert, session, db } from "@elements/app";
 import { signin, signup, SignupForm } from "#app/shared/services/auth";
 
 function form(fields: Partial<SignupForm>): SignupForm {
@@ -9,16 +9,16 @@ test("auth", () => {
   test("signup starts a household with a first list", () => {
     signup(form({ name: "Ada Lovelace", email: "Ada@Example.com", password: "password1", householdName: "The Lovelaces" }));
 
-    let user = sql<{ householdId: string; email: string }>(`select householdId, email from users where email = 'ada@example.com'`).firstOrThrow();
+    let user = db.query<{ householdId: string; email: string }>`select householdId, email from users where email = 'ada@example.com'`.firstOrThrow();
     equal(session.get("householdId"), user.householdId);
 
-    let lists = sql<{ name: string }>(`select name from groceryLists where householdId = ${user.householdId}`).all();
+    let lists = db.query<{ name: string }>`select name from groceryLists where householdId = ${user.householdId}`.all();
     equal(lists.map((l) => l.name), ["Weekly shop"]);
   });
 
   test("an invite joins the existing household, once", () => {
-    let household = sql<{ id: string }>(`insert into households (name) values ('The Parks') returning id`).firstOrThrow();
-    let invite = sql<{ token: string }>(`insert into invites (householdId, email, invitedBy) values (${household.id}, 'nana@example.com', 'Maya') returning token`).firstOrThrow();
+    let household = db.query<{ id: string }>`insert into households (name) values ('The Parks') returning id`.firstOrThrow();
+    let invite = db.query<{ token: string }>`insert into invites (householdId, email, invitedBy) values (${household.id}, 'nana@example.com', 'Maya') returning token`.firstOrThrow();
 
     signup(form({ name: "Nana", email: "nana@example.com", password: "password1", invite: invite.token }));
     equal(session.get("householdId"), household.id);

@@ -1,4 +1,4 @@
-import { sql, session, redirect, ForbiddenError } from "@elements/app";
+import { session, redirect, ForbiddenError, db } from "@elements/app";
 import { Member, MEMBER_COLORS } from "#app/shared/lib/members";
 
 export interface Household {
@@ -34,15 +34,13 @@ export function householdOrThrow(householdId: string | undefined) {
 }
 
 export function household(householdId: string): Household {
-  return sql<Household>(`select id, name from households where id = ${householdId}`).firstOrThrow("household not found");
+  return db.query<Household>`select id, name from households where id = ${householdId}`.firstOrThrow("household not found");
 }
 
 export function members(householdId: string): Member[] {
-  return sql<Member>(
-    `select id, name, email, color from users
+  return db.query<Member>`select id, name, email, color from users
      where householdId = ${householdId}
-     order by createdAt`,
-  ).all();
+     order by createdAt`.all();
 }
 
 /** The next unused chip colour in a household, so two people never match. */

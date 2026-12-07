@@ -1,4 +1,4 @@
-import { test, equal, assert, sql } from "@elements/app";
+import { test, equal, assert, db } from "@elements/app";
 import { chores, choreCompletions } from "#app/shared/services/chores";
 import { family } from "#app/shared/services/testing";
 
@@ -10,7 +10,7 @@ test("chores", () => {
     /* Points come from the chore, not from what the browser claims. */
     choreCompletions.view({ householdId: f.householdId }).insert({ choreId: chore.id, userId: f.kidId, day: "2026-09-30", points: 99 });
 
-    let tally = sql<{ total: number }>(`select sum(points)::int as total from choreCompletions where userId = ${f.kidId}`).firstOrThrow();
+    let tally = db.query<{ total: number }>`select sum(points)::int as total from choreCompletions where userId = ${f.kidId}`.firstOrThrow();
     equal(tally.total, 3);
   });
 

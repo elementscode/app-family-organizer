@@ -1,4 +1,4 @@
-import { LiveTable, sql, ForbiddenError, ValidationError } from "@elements/app";
+import { LiveTable, ForbiddenError, ValidationError, db } from "@elements/app";
 import { householdOrThrow } from "#app/shared/services/household";
 
 export type Frequency = "daily" | "weekly";
@@ -41,7 +41,7 @@ function validChore(item: Partial<Chore>) {
 }
 
 function memberOrNull(householdId: string, userId: string | null | undefined) {
-  if (userId && sql(`select 1 from users where id = ${userId} and householdId = ${householdId}`).empty()) {
+  if (userId && db.query`select 1 from users where id = ${userId} and householdId = ${householdId}`.empty()) {
     throw new ForbiddenError("that person is not in this household");
   }
 }
@@ -71,7 +71,7 @@ export let choreCompletions: LiveTable<Completion> = new LiveTable<Completion>({
   insert: (item) => {
     householdOrThrow(item.householdId);
 
-    let chore = sql<Chore>(`select * from chores where id = ${item.choreId ?? null} and householdId = ${item.householdId!}`).first();
+    let chore = db.query<Chore>`select * from chores where id = ${item.choreId ?? null} and householdId = ${item.householdId!}`.first();
 
     if (!chore) {
       throw new ForbiddenError("that chore belongs to another household");
