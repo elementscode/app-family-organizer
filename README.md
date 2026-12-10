@@ -1,12 +1,10 @@
 ![Shared grocery lists, chores and dinners, built by Claude Code on Elements: the chores page with a weekly points leaderboard, a day strip and today's checklist.](https://elements.dev/demos/01a0f3d7-cb1c-79c6-8b96-13f89b0ef8e3/poster?v=bf1341f4bcd6)
 
-# Shared grocery lists, chores and dinners, built by Claude Code on Elements
+# Build your own family organizer
 
-> Kinroster is a full-stack app built with Claude Code on Elements.
+This repo is a finished family organizer, built by Claude Code on Elements. One command runs your own copy. Use the app as it is, or ask Claude Code for the changes you want.
 
-Grocery lists sorted by aisle, chores with a weekly points tally, and a dinner plan that fills the list, live on every phone.
-
-Use this demo as inspiration, or as the starting point for your own app. Your agent creates a new app with this one as the scaffold, and you prompt it to add whatever features you want. The [demo page](https://elements.dev/demos/01a0f3d7-cb1c-79c6-8b96-13f89b0ef8e3) has the prompt that built this app.
+Grocery lists sorted by aisle, chores with a weekly points tally, and a dinner plan that fills the list, live on every phone. The [demo page](https://elements.dev/demos/01a0f3d7-cb1c-79c6-8b96-13f89b0ef8e3) has the prompt that built this app. The source is MIT licensed.
 
 ## Run it on your machine
 
