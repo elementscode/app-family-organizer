@@ -12,7 +12,7 @@ import { Input } from "@elements/ui/input";
 /** The demo seed's logins, shown so anyone can walk in as a Park. */
 export const DEMO_EMAILS = ["maya@example.com", "sam@example.com", "leo@example.com", "ivy@example.com"];
 
-export const DEMO_PASSWORD = "kinroster";
+export const DEMO_PASSWORD = "demo";
 
 const ROLES: Record<string, string> = {
   "maya@example.com": "Parent",

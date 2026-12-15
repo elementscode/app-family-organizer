@@ -1,25 +1,62 @@
 {
-  "base": "http://localhost:4126",
-  "out": "/Users/cmather/elements/projects/demos/_shots/family-organizer",
-  "debugPort": 9426,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
-    { "goto": "/signin" },
-    { "wait": 800 },
-    { "type": "input[name=email]", "text": "maya@example.com" },
-    { "type": "input[name=password]", "text": "kinroster" },
-    { "click": "button[type=submit]" },
-    { "wait": 2000 },
-    { "goto": "/lists" },
-    { "wait": 1500 },
-    { "shot": "groceries" },
-    { "goto": "/chores" },
-    { "wait": 1500 },
-    { "shot": "chores" },
-    { "goto": "/meals" },
-    { "wait": 1500 },
-    { "shot": "meals" },
-    { "goto": "/household" },
-    { "wait": 1500 },
-    { "shot": "family" }
+    {
+      "goto": "/signin"
+    },
+    {
+      "wait": 800
+    },
+    {
+      "type": "input[name=email]",
+      "text": "maya@example.com"
+    },
+    {
+      "type": "input[name=password]",
+      "text": "demo"
+    },
+    {
+      "click": "button[type=submit]"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "goto": "/lists"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "groceries"
+    },
+    {
+      "goto": "/chores"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "chores"
+    },
+    {
+      "goto": "/meals"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "meals"
+    },
+    {
+      "goto": "/household"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "shot": "family"
+    }
   ]
 }

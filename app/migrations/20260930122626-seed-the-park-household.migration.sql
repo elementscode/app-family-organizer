@@ -5,10 +5,10 @@ insert into households (id, name) values
   ('0192f000-0000-7000-8000-000000000001', 'The Parks');
 
 insert into users (id, householdId, email, name, color, passwordHash) values
-  ('0192f000-0000-7000-8000-0000000000a1', '0192f000-0000-7000-8000-000000000001', 'maya@example.com', 'Maya Park', 'green', crypt('kinroster', gen_salt('bf', 12))),
-  ('0192f000-0000-7000-8000-0000000000a2', '0192f000-0000-7000-8000-000000000001', 'sam@example.com', 'Sam Park', 'blue', crypt('kinroster', gen_salt('bf', 12))),
-  ('0192f000-0000-7000-8000-0000000000a3', '0192f000-0000-7000-8000-000000000001', 'leo@example.com', 'Leo Park', 'amber', crypt('kinroster', gen_salt('bf', 12))),
-  ('0192f000-0000-7000-8000-0000000000a4', '0192f000-0000-7000-8000-000000000001', 'ivy@example.com', 'Ivy Park', 'rose', crypt('kinroster', gen_salt('bf', 12)));
+  ('0192f000-0000-7000-8000-0000000000a1', '0192f000-0000-7000-8000-000000000001', 'maya@example.com', 'Maya Park', 'green', crypt('demo', gen_salt('bf', 12))),
+  ('0192f000-0000-7000-8000-0000000000a2', '0192f000-0000-7000-8000-000000000001', 'sam@example.com', 'Sam Park', 'blue', crypt('demo', gen_salt('bf', 12))),
+  ('0192f000-0000-7000-8000-0000000000a3', '0192f000-0000-7000-8000-000000000001', 'leo@example.com', 'Leo Park', 'amber', crypt('demo', gen_salt('bf', 12))),
+  ('0192f000-0000-7000-8000-0000000000a4', '0192f000-0000-7000-8000-000000000001', 'ivy@example.com', 'Ivy Park', 'rose', crypt('demo', gen_salt('bf', 12)));
 
 insert into invites (householdId, email, invitedBy) values
   ('0192f000-0000-7000-8000-000000000001', 'nana@example.com', 'Maya Park');
