@@ -137,7 +137,7 @@ function onRemoveChore(chores: LiveView<Chore>, chore: Chore) {
   private draft: ChoreDraft = emptyDraft(),
 )>
   <head>
-    <title>Chores · kinroster</title>
+    <title>Chores · Family Organizer</title>
   </head>
   <body>
     <Layout active="chores" {householdName} {color}>

@@ -1,14 +1,14 @@
 @import "#app/shared/styles/email.css";
 
 .email.invite .household {
-  color: #047857;
+  color: #1d6fb8;
 }
 
 .email.invite a.button {
   display: inline-block;
   padding: 12px 20px;
   border-radius: 8px;
-  background: #047857;
+  background: #1d6fb8;
   color: #ffffff;
   font-weight: 600;
   text-decoration: none;

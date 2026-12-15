@@ -33,7 +33,7 @@ function onSubmit(form: SignupForm, busy: { on: boolean }) {
   private busy: { on: boolean } = { on: false },
 )>
   <head>
-    <title>{invite ? `Join ${invite.householdName}` : "Start a household"} · kinroster</title>
+    <title>{invite ? `Join ${invite.householdName}` : "Start a household"} · Family Organizer</title>
   </head>
   <body>
     <main class="auth-shell">
@@ -41,13 +41,9 @@ function onSubmit(form: SignupForm, busy: { on: boolean }) {
         <div class="auth-intro stack is-lg">
           <div class="auth-brand row">
             <span class="kin-mark">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 10.5 12 3l9 7.5"/>
-                <path d="M5 9.5V20h14V9.5"/>
-                <path d="M10 20v-5.5h4V20"/>
-              </svg>
+              <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4.5" fill="currentColor"/><path d="M9.5 6.6 L15.1 12 L9.5 17.4" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
             </span>
-            kinroster
+            Family Organizer
           </div>
           <h1 e:if={invite} class="display">{invite!.invitedBy} saved you a spot in {invite!.householdName}.</h1>
           <h1 e:else class="display">Start your household.</h1>

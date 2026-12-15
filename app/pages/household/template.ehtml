@@ -70,7 +70,7 @@ function onRevoke(invites: LiveView<Invite>, invite: Invite) {
   private form: InviteForm = { email: "", error: "", sent: "", copied: "" },
 )>
   <head>
-    <title>Family · kinroster</title>
+    <title>Family · Family Organizer</title>
   </head>
   <body>
     <Layout active="household" {householdName} {color}>

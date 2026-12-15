@@ -104,7 +104,7 @@ function onAddToList(ui: Ui, meal: Meal) {
   private edit: Edit = { day: "", title: "", cookId: "", ingredients: "", error: "" },
 )>
   <head>
-    <title>Meal plan · kinroster</title>
+    <title>Meal plan · Family Organizer</title>
   </head>
   <body>
     <Layout active="meals" {householdName} {color}>

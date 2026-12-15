@@ -1,0 +1,82 @@
+{
+  "app": "kinroster",
+  "slug": "family-organizer",
+  "name": "Family Organizer",
+  "kind": "family organizer",
+  "lede": "An open source family organizer for a household, with shared grocery lists, a chore chart, a weekly dinner plan and email invitations. You customize the family organizer with your AI agent as your family's needs change.",
+  "features": [
+    {
+      "title": "Grocery lists",
+      "text": "Each household keeps several lists, and each item is grouped by aisle. Everyone in the household sees an item appear or get checked off on their own phone."
+    },
+    {
+      "title": "Chore chart",
+      "text": "Daily and weekly chores carry points. Checking one off adds its points to the person who did it, and the chart shows each person's total for the week."
+    },
+    {
+      "title": "Week view",
+      "text": "A strip of seven days shows how many chores are done on each day. A person can go back or forward a week."
+    },
+    {
+      "title": "Dinner plan",
+      "text": "Each night of the week gets a dinner, a cook and an ingredient list. Add to list puts the ingredients on a grocery list, sorted into aisles."
+    },
+    {
+      "title": "Family invites",
+      "text": "A member enters an email address to invite someone. The invitation email holds a link that lands the new person in the household."
+    },
+    {
+      "title": "Private households",
+      "text": "Each household sees only its own lists, chores, dinners and members. A new family signs up and starts its own household."
+    }
+  ],
+  "shots": [
+    {
+      "key": "groceries",
+      "label": "Groceries",
+      "text": "A grocery list grouped by aisle, with the quantity and the person who added each item."
+    },
+    {
+      "key": "chores",
+      "label": "Chores",
+      "text": "Each person's points for the week, a day strip and the chores due today with their checkmarks."
+    },
+    {
+      "key": "meals",
+      "label": "Dinners",
+      "text": "The week of dinners, each with its cook and ingredients, and a button that adds the ingredients to a list."
+    },
+    {
+      "key": "family",
+      "label": "Family",
+      "text": "The people in the household and the pending invitations, with a field for inviting someone new."
+    }
+  ],
+  "requests": [
+    "Add a rewards page where each kid can spend chore points on things I list, like screen time or a trip for ice cream.",
+    "Send everyone an email on Sunday evening with the dinner plan for the coming week.",
+    "Add a shared family calendar page where anyone can add an event and see it on a month view."
+  ],
+  "parts": [
+    {
+      "title": "Live tables",
+      "text": "Grocery items, chores, dinners and invitations change on every household member's open screen when one person edits them."
+    },
+    {
+      "title": "Sign-in and sessions",
+      "text": "Each person signs in with an email and a password, and the session limits every screen to that person's own household."
+    },
+    {
+      "title": "Email",
+      "text": "The invitation email carries the link that brings a new person into the household."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly, such as the function that adds a dinner's ingredients to a grocery list."
+    },
+    {
+      "title": "Migrations",
+      "text": "SQL files define the tables and the sample household, and the build applies each file."
+    }
+  ]
+}

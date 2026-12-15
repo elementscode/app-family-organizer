@@ -118,7 +118,7 @@ function onDeleteList(lists: LiveView<GroceryList>, list: GroceryList) {
   private newList: NewList = { open: false, name: "" },
 )>
   <head>
-    <title>{lists.get(listId)?.name ?? "Groceries"} · kinroster</title>
+    <title>{lists.get(listId)?.name ?? "Groceries"} · Family Organizer</title>
   </head>
   <body>
     <Layout active="lists" {householdName} {color}>

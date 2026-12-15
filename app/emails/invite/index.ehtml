@@ -8,7 +8,7 @@ import "./style.css";
 <html (invitedBy: string, householdName: string, link: string)>
   <body class="email invite">
     <div class="email-wrap">
-      <h1>Join <span class="household">{householdName}</span> on kinroster</h1>
+      <h1>Join <span class="household">{householdName}</span> on Family Organizer</h1>
       <p>{invitedBy} invited you to share the family's grocery lists, chore chart and dinner plan.</p>
       <p><a class="button" href={link}>Accept the invitation</a></p>
       <p class="muted">Or paste this link into your browser: {link}</p>

@@ -31,7 +31,7 @@ export let invites: LiveTable<Invite> = new LiveTable<Invite>({
     }
 
     if (!db.query`select 1 from users where email = ${address}`.empty()) {
-      throw new ValidationError("that person already has a kinroster account");
+      throw new ValidationError("that person already has a Family Organizer account");
     }
 
     if (!db.query`select 1 from invites where householdId = ${item.householdId!} and email = ${address} and acceptedAt is null`.empty()) {
@@ -45,7 +45,7 @@ export let invites: LiveTable<Invite> = new LiveTable<Invite>({
 
     email({
       to: address,
-      subject: `${invitedBy} invited you to ${household(row.householdId).name} on kinroster`,
+      subject: `${invitedBy} invited you to ${household(row.householdId).name} on Family Organizer`,
       body: new InviteEmail({ invitedBy, householdName: household(row.householdId).name, link: inviteLink(row.token) }),
     });
 
